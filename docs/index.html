@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>facilguide-go - Go library for Facil.guide multilingual tech guides. Access 260+ guides in 5 languages.</title>
+    <meta name="description" content="Go library for Facil.guide multilingual tech guides. Access 260+ guides in 5 languages.">
+    <meta property="og:title" content="facilguide-go Documentation">
+    <meta property="og:description" content="Go library for Facil.guide multilingual tech guides. Access 260+ guides in 5 languages.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arnaudleroy-studio.github.io/facilguide-go/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="facilguide-go Documentation">
+    <meta name="twitter:description" content="Go library for Facil.guide multilingual tech guides. Access 260+ guides in 5 languages.">
+    <link rel="canonical" href="https://arnaudleroy-studio.github.io/facilguide-go/">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #0d2137 50%, #0a1628 100%);
+            color: #e0e0e0;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+        .header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .lang-badge {
+            display: inline-block;
+            background: #00ADD8;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .tagline {
+            font-size: 1.1rem;
+            color: #999;
+        }
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 40px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        h2 .accent {
+            color: #00ADD8;
+        }
+        p {
+            margin-bottom: 16px;
+            color: #bbb;
+        }
+        a {
+            color: #10B981;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        pre {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 8px;
+            padding: 20px 24px;
+            overflow-x: auto;
+            margin: 16px 0 24px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+        code {
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Menlo, Consolas, monospace;
+            color: #d4d4d4;
+        }
+        .kw { color: #00ADD8; font-weight: 600; }
+        .str { color: #98c379; }
+        .cmt { color: #5c6370; font-style: italic; }
+        .fn { color: #61afef; }
+        .attr { color: #c678dd; }
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 16px 0 24px;
+            list-style: none;
+        }
+        .features li {
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        .features li::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #00ADD8;
+            border-radius: 50%;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        .api-method {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 12px 0;
+        }
+        .api-method code {
+            font-size: 0.85rem;
+            color: #fff;
+        }
+        .api-method p {
+            margin: 8px 0 0;
+            font-size: 0.88rem;
+            color: #888;
+        }
+        .method-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            color: #fff;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+            .method-badge.get { background: #00ADD8; }
+            .method-badge.func { background: #00897B; }
+
+        .footer {
+            margin-top: 64px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.85rem;
+            color: #555;
+        }
+        .footer a {
+            color: #777;
+        }
+        .req {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 32px 16px; }
+            h1 { font-size: 1.6rem; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <span class="lang-badge">Go</span>
+            <h1>facilguide-go</h1>
+            <p class="tagline">Go library for Facil.guide multilingual tech guides. Access 260+ guides in 5 languages.</p>
+        </header>
+
+        <section>
+            <h2>About <span class="accent">Facil.guide</span></h2>
+            <p>
+                This Go library provides programmatic access to
+                <a href="https://facil.guide">Facil.guide</a>, a platform offering free simplified
+                technology guides designed for seniors and non-technical users. All content
+                is available in 5 languages: English, Spanish, French, Portuguese, and Italian.
+            </p>
+            <p>
+                <a href="https://facil.guide">Facil.guide</a> covers 260+ step-by-step tutorials
+                across smartphones, tablets, computers, internet basics, and popular apps.
+                No ads, no accounts required -- just clear, accessible guidance for everyday
+                technology tasks.
+            </p>
+        </section>
+
+        <section>
+            <h2><span class="accent">#</span> Installation</h2>
+            <span class="req">Go 1.21+</span>
+            <pre><code><span class="cmt"># Add to your project</span>
+go get github.com/arnaudleroy-studio/facilguide-go
+
+<span class="cmt"># Import in your code</span>
+<span class="kw">import</span> <span class="str">"github.com/arnaudleroy-studio/facilguide-go"</span></code></pre>
+        </section>
+
+        <section>
+            <h2><span class="accent">#</span> Quick Start</h2>
+            <pre><code><span class="kw">package</span> main
+
+<span class="kw">import</span> (
+    <span class="str">"fmt"</span>
+
+    facil <span class="str">"github.com/arnaudleroy-studio/facilguide-go"</span>
+)
+
+<span class="kw">func</span> <span class="fn">main</span>() {
+    client := facil.<span class="fn">NewClient</span>()
+
+    <span class="cmt">// List available guides in Spanish</span>
+    guides, _ := client.<span class="fn">ListGuides</span>(<span class="str">"es"</span>, &facil.ListOpts{
+        Category: <span class="str">"smartphone"</span>,
+    })
+
+    <span class="kw">for</span> _, g := <span class="kw">range</span> guides {
+        fmt.<span class="fn">Printf</span>(<span class="str">"[%s] %s\n"</span>, g.Lang, g.Title)
+    }
+
+    <span class="cmt">// Get a specific guide with all steps</span>
+    guide, _ := client.<span class="fn">GetGuide</span>(<span class="str">"how-to-video-call"</span>, <span class="str">"fr"</span>)
+    <span class="kw">for</span> i, step := <span class="kw">range</span> guide.Steps {
+        fmt.<span class="fn">Printf</span>(<span class="str">"Step %d: %s\n"</span>, i+1, step.Title)
+    }
+}</code></pre>
+        </section>
+
+        <section>
+            <h2><span class="accent">#</span> Features</h2>
+            <ul class="features">
+                    <li>Concurrent-safe client with context support</li>
+                    <li>Guides in 5 languages (EN, ES, FR, PT, IT)</li>
+                    <li>Step-by-step tutorials</li>
+                    <li>Senior-friendly interface</li>
+                    <li>No ads or accounts required</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><span class="accent">#</span> API Reference</h2>
+            
+            <div class="api-method">
+                <span class="method-badge get">GET</span>
+                <code>client.ListGuides(lang string, opts *ListOpts) ([]Guide, error)</code>
+                <p>Browse available guides filtered by language (en, es, fr, pt, it) and category.</p>
+            </div>
+            <div class="api-method">
+                <span class="method-badge get">GET</span>
+                <code>client.GetGuide(slug string, lang string) (*Guide, error)</code>
+                <p>Retrieve a full guide with step-by-step instructions in the specified language.</p>
+            </div>
+            <div class="api-method">
+                <span class="method-badge func">FUNC</span>
+                <code>ListCategories(lang string) ([]Category, error)</code>
+                <p>Get all guide categories (smartphone, tablet, computer, internet, apps) with localized names.</p>
+            </div>
+            <div class="api-method">
+                <span class="method-badge func">FUNC</span>
+                <code>SearchGuides(query string, lang string) ([]Guide, error)</code>
+                <p>Full-text search across all guides in any supported language.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>
+                <a href="https://github.com/arnaudleroy-studio/facilguide-go">Source on GitHub</a>
+                &middot;
+                <a href="https://arnaudleroy-studio.github.io/">Arnaud Leroy Studio</a>
+                &middot;
+                <a href="https://facil.guide">facil.guide</a>
+            </p>
+            <p style="margin-top: 8px;">MIT License &middot; &copy; 2026 Arnaud Leroy Studio</p>
+        </footer>
+    </div>
+</body>
+</html>
